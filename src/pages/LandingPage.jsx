@@ -105,7 +105,7 @@ export default function LandingPage() {
           </h1>
           
           <p className="text-lg md:text-xl text-textSecondary max-w-2xl mx-auto mb-10 leading-relaxed font-mono animate-fade-in-up" style={{ animationDelay: '200ms' }}>
-            Paste your CricHeroes scorecard. Get an AI-generated coaching brief, player report cards, and tactical breakdowns in exactly 30 seconds.
+            Paste a scorecard to explore an AI-generated coaching brief and player summaries. Treat generated insights as drafts and verify them against the source data.
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 animate-fade-in-up" style={{ animationDelay: '300ms' }}>

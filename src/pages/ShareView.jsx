@@ -102,7 +102,7 @@ export default function ShareView() {
             {/* Growth CTA */}
             <div className="mt-8 text-center bg-surface2/50 backdrop-blur-sm border border-border p-6 rounded-2xl">
               <h4 className="text-sm font-display text-textPrimary mb-1">Want analysis like this for your team?</h4>
-              <p className="text-xs text-textSecondary mb-4">CoachLens generates AI performance insights from any scorecard in 30 seconds.</p>
+              <p className="text-xs text-textSecondary mb-4">CoachLens generates experimental AI performance insights from scorecards. Verify every claim against the source data.</p>
               <Link to="/signup" className="inline-flex items-center justify-center gap-2 bg-surface3 hover:bg-border text-textPrimary px-5 py-2.5 rounded-lg text-xs font-mono font-bold uppercase tracking-wider transition-all border border-border/50 hover:border-textTertiary group">
                 Create Free Account <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
               </Link>

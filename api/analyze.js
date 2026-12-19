@@ -59,6 +59,14 @@ export default async function handler(req) {
   const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
   const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
 
+  if ((!upstashUrl || !upstashToken) &&
+      (process.env.VERCEL_ENV === 'production' || process.env.NODE_ENV === 'production')) {
+    return new Response(JSON.stringify({ error: 'Production rate limiting is not configured' }), {
+      status: 503,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
   if (upstashUrl && upstashToken) {
     const ratelimit = new Ratelimit({
       redis: new Redis({ url: upstashUrl, token: upstashToken }),
@@ -115,7 +123,7 @@ export default async function handler(req) {
     scorecard
   );
 
-  const apiKey = process.env.GROQ_API_KEY || process.env.VITE_GROQ_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) {
     return new Response(JSON.stringify({ error: 'Groq API key not configured on server' }), {
       status: 500,

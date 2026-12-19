@@ -1,23 +1,23 @@
-# CoachLens 🏏
+# CoachLens
 
-> **Paste your scorecard. Get a full coaching brief in 30 seconds.**
+Open-source cricket scorecard analysis and AI-assisted coaching prototypes for players, coaches, and researchers.
 
-CoachLens is an AI-powered **dugout intelligence platform** for amateur cricket coaches. It transforms raw scorecard data into actionable player feedback, team pattern reports, pre-match decision briefs, and real-time in-match tactical advice — the intelligence layer that does not exist at the grassroots level.
+CoachLens explores how match records can support more specific coaching conversations. It combines scorecard input, experimental analysis workflows, and browser-based coaching tools. The project is early-stage: the product is not a source of official statistics or validated coaching advice.
 
 ## Implementation status
 
 | Area | Current status |
 |---|---|
-| Scorecard paste and OCR | Implemented; formats vary and extracted text requires review |
-| Groq-backed match analysis | Implemented; facts and recommendations require validation |
-| Player/team history | Implemented in local or optionally Supabase-backed storage |
-| Coach tools | Implemented as browser workflows; some metrics are heuristic |
-| Supabase authentication | Present, but persistence and authorization require migration/RLS review |
-| Canonical cricket data model | Not implemented |
+| Scorecard paste and OCR | Prototype available; scorecard formats vary and OCR text must be checked |
+| Groq-backed match analysis | Available when configured; generated text is unverified and may be wrong |
+| Player/team history | Browser storage is used; optional Supabase integration is not production-validated |
+| Coach tools | Browser workflows exist; calculations and generated recommendations are not independently validated |
+| Authentication and authorization | Integration exists, but production persistence, access control, and RLS are not verified |
+| Canonical cricket data model and validated statistics | Not implemented |
 | Video and pose analysis | Not implemented |
 | Public API and plugin ecosystem | Not implemented |
 
-Demo fixtures are illustrative. They must not be presented or analyzed as real player performance. AI outputs may contain factual errors and must not be treated as official cricket statistics.
+Demo fixtures are synthetic and must not be presented as real player performance. Do not use generated output as official statistics, selection decisions, or training prescriptions without independent review. Avoid uploading sensitive athlete data.
 
 Read [PRODUCT_VISION.md](PRODUCT_VISION.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/ROADMAP.md](docs/ROADMAP.md) for the product and engineering direction.
 
@@ -25,85 +25,46 @@ CoachLens is a collaborative project led by Shivam Mahesh Gawade, built alongsid
 
 ---
 
-## The Problem
+## Product direction
 
-After every local cricket match, the coach gathers the team and says — *"we need to bat better, bowl tighter, field harder."* Every single time. No specifics. No plan. Players go home, nothing changes, and they lose again next week.
-
-Amateur cricket coaches have no analytical tools. CricHeroes gives them a scoreboard — raw numbers with zero context. CoachLens fixes that — and now goes further: it sits in the dugout **during** the match, not just after.
+The project is focused on making cricket analysis more accessible to grassroots players and coaches. Its differentiator is an evidence-first workflow: distinguish scorecard facts from heuristics and AI-generated interpretation, make uncertainty visible, and help a coach decide what to verify next. That approach is a goal, not a capability the current prototype fully delivers.
 
 ---
 
-## Features
+## What the prototype contains
 
-### 📊 Post-Match Analysis
-| Feature | Description |
-|---|---|
-| 🎯 **Smart Scorecard Input** | Paste raw text or use OCR photo scanning via Tesseract.js |
-| 👤 **Player Intelligence Cards** | Colour-coded cards: Tag, Intent Score, Pressure Index, one drill |
-| 📊 **Team Pattern Report** | Match turning point, partnership, bowling inefficiency, run rate chart |
-| 📋 **Coach Decision Brief** | Selection calls, batting order, bowling rotation, Toss Advisor |
-| 📱 **WhatsApp Integration** | Generate personalised 2-sentence feedback per player |
-| 📈 **Season Form Engine** | Consistency, Clutch Factor, and W/L trend across all matches |
-| 📄 **Formal Report Generator** | Full AI-generated coaching report in a polished printable format |
-| 📸 **Instagram Match Card** | Canvas-based 1080×1080 shareable graphic with branding, top performer, and match summary |
+- Scorecard paste, URL import, and browser-based OCR. Imports and extracted text need human review.
+- AI-generated match summaries and coaching suggestions through server-side Groq API routes. These are drafts, not verified facts.
+- Match, player, and team views with charts and coaching workflows. Some displayed interpretations are heuristic or model-generated rather than validated cricket metrics.
+- Browser-based storage and an optional Supabase integration. Multi-user access control and cloud persistence are not ready for production use.
 
-### 🔴 Live Match Tools (`/tools`)
-| Tool | Description |
-|---|---|
-| 📻 **Live Match Assistant** | Ball-by-ball input → AI tactical recommendations after each over |
-| 🎯 **Target Score Advisor** | Real-time par score calculator based on ground size, wickets, current RR |
-| 🛡️ **Best XI Selector** | Paste a squad of 13–15, get an AI-ranked playing XI with full justifications |
-| ⚔️ **Player Comparison** | Head-to-head metrics to settle selection debates with numbers |
-| 🎯 **Shot Weakness Mapper** | Dismissal pattern analysis per batter — feeds an opponent brief |
-| 🗓️ **Squad Rotation Planner** | Tournament workload management: who plays when across 5+ matches |
-| 📉 **Choke Detector** | Flags players whose stats drop in knockouts vs league matches |
-| 📸 **Scorecard Scanner** | OCR via Tesseract.js — take a photo of a handwritten scorebook |
-
-### 🧠 AI Intelligence Layer
-| Feature | Description |
-|---|---|
-| 🎭 **Coach Tone Selector** | Flip between Direct, Encouraging, and Brutal Honest — AI rewrites all cards live |
-| 📈 **Run Rate Chart** | Over-by-over line chart with red turning point marker |
-| 🌊 **Momentum Chart** | Visual team momentum heatmap from raw over data |
+The interface also contains experimental tools for in-match suggestions, target estimates, squad selection, and player comparisons. They are not validated decision systems. Video analysis, a canonical scorecard model, official data integrations, a stable public API, and a plugin system are not shipped.
 
 ---
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js v18+
+- Node.js 20+
 - npm
-- A [Groq API key](https://console.groq.com) (free tier is sufficient)
 
 ### Installation
 
 ```bash
 git clone https://github.com/ShivamGawade-XS/CoachLens.git
 cd CoachLens
-npm install
+npm ci
 ```
 
-### Environment Variables (Local Dev)
+### Environment variables
 
-Create a `.env` file in the project root. Copy from `.env.example`:
+Copy `.env.example` to `.env.local` and add only the services you configure. `GROQ_API_KEY` is a server-side secret and must never use a `VITE_` prefix. Vite exposes `VITE_*` values in browser bundles; only put public configuration there. A Supabase anon key is public by design and is safe only when database policies are configured correctly. Never expose a Supabase service-role key.
 
-```env
-# Backend / Vercel Edge Function variables
-GROQ_API_KEY=your_groq_api_key_here
-SUPABASE_URL=your_supabase_url_here
-SUPABASE_ANON_KEY=your_supabase_anon_key_here
-
-# Frontend / Vite Client-side variables (prefixed with VITE_)
-VITE_SUPABASE_URL=your_supabase_url_here
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key_here
-```
-
-> ⚠️ Never commit your `.env` file. It is already in `.gitignore`.  
-> Backend API keys (such as `GROQ_API_KEY`) are kept safe on the server and never exposed to the browser. Frontend settings use Vite's `VITE_` prefix to be securely bundle-loaded in the browser.
+For production AI endpoints, configure `GROQ_API_KEY` and both Upstash rate-limit values (`UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`) in the hosting provider. Configure Supabase only if its URL, public anon key, and database policies are set up. Environment files are ignored by Git.
 
 ### Run Locally
 
-For local development, use the Vite dev server. The project routes backend calls through Vercel serverless edge functions.
+The Vite server runs the browser application only; it does not serve the Vercel API routes. To exercise AI features locally, run the project with the Vercel CLI (`vercel dev`) from a linked project and configure the required server-side environment variables.
 
 ```bash
 npm run dev
@@ -123,17 +84,12 @@ npm run build
 
 | Layer | Tool |
 |---|---|
-| Frontend | React 18 + Tailwind CSS |
-| AI Engine | Groq API (`llama-3.3-70b-versatile` & `llama-3.1-8b-instant`) |
-| Visualisation | Recharts (line charts, momentum maps) |
-| OCR | Tesseract.js v5 (client-side, no API) |
-| PDF Export | html2canvas + jsPDF |
-| Social Cards | HTML Canvas API (1080×1080 PNG) |
-| Auth | Supabase Auth |
-| Data Storage | localStorage (MVP) / Supabase (Phase 2) |
-| Hosting | Vercel |
-
-**Total infrastructure cost: Rs. 0**
+| Frontend | React 18, Vite, Tailwind CSS |
+| AI integration | Groq via Vercel API routes (optional; generated output is unverified) |
+| OCR | Tesseract.js in the browser |
+| Visualisation and exports | Recharts, html2canvas, jsPDF, Canvas API |
+| Persistence/auth integration | Browser storage; optional Supabase integration (not production-validated) |
+| Deployment target | Vercel configuration is present; live deployment health has not been verified |
 
 ---
 
@@ -200,52 +156,38 @@ CoachLens/
 ### Post-Match Flow
 1. **Paste** a CricHeroes scorecard (or click "Load Sample")
 2. **Select** format (T20/ODI) and phase focus
-3. **Analyze** — three parallel Groq API calls complete in ~8–15 seconds
-4. View **Player Cards**, **Team Report** (with charts), and **Coach Brief**
-5. **Reanalyze** with a different Tone (Direct / Encouraging / Brutal Honest) in one click
+3. **Analyze** — configured API routes request generated analysis from Groq
+4. Review the player, team, and coach views; verify every factual statement against the source scorecard
 
-### Live Match Flow
-1. Open **Coach Tools → Live Assistant**
-2. Log balls (0/1/2/3/4/6/W) during each over
-3. At over completion, AI returns tactical advice (field placement, bowler changes, pressure index)
+Experimental tools may provide model-generated or heuristic suggestions. Treat them as ideas for human review, not as measured performance or validated tactical advice.
 
 ---
 
 ## AI Prompt Design
 
-All prompts enforce strict rules:
+Prompts request evidence-linked and uncertainty-aware responses, but prompt instructions do not guarantee factual accuracy:
 
 ```
 Rules:
-✓ Every insight must reference a specific number from the scorecard
-✓ No vague language ("bat better", "improve consistency")
-✓ Direct coaching language — not motivational
-✓ Flag insufficient data explicitly rather than guessing
-✓ Tone parameter controls language style across all output fields
+✓ Prefer facts explicitly present in the supplied scorecard
+✓ Flag missing or ambiguous information
+✓ Separate observations from recommendations
+✓ Ask a coach to verify generated content
 ```
 
-Temperature: `0.3` — maximises factual consistency, minimises hallucination.  
-Models: `llama-3.3-70b-versatile` (deep reasoning for scorecard analysis) and `llama-3.1-8b-instant` (lightweight tools).
+The app does not yet have a validated evaluation set or reliable hallucination measurements. Model and prompt changes require testing against reviewed scorecard fixtures before their output can be trusted.
 
 ---
 
 ## Demo
 
-### Pre-seeded Matches
-The app ships with 6 pre-seeded matches across 3 teams:
-- **Panaji Panthers**, **Margao Strikers**, **Vasco Warriors**, **Ponda Eagles**
-
-### API Key
-Set via **Settings → API Configuration** in the app. No `.env` needed in production.
+The app may seed synthetic sample teams and matches for demonstration. They are not real clubs or player records.
 
 ---
 
 ## Deployment (Vercel)
 
-1. Push to GitHub (`git push origin main`)
-2. Connect repo to [Vercel](https://vercel.com)
-3. Add `GROQ_API_KEY` in Vercel environment variables
-4. Deploy — auto-deploys on every `main` push
+The repository is configured for Vercel-style API routes and has a homepage URL configured in GitHub. The live site and automatic deployment integration have not been independently verified. Before exposing the app publicly, configure server-side `GROQ_API_KEY` and Upstash rate limiting, review Supabase RLS if enabled, and verify the deployment and API protections.
 
 ---
 
