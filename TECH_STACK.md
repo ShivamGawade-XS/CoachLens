@@ -4,6 +4,12 @@
 **Version:** 2.0  
 **Team:** Crimson Syndicate (Shivam Mahesh Gawade [Leader], Ashwith Ashok Shetty, Rahul Ravi Rathod)  
 
+> **Source-of-truth note:** This document describes the intended and partially implemented
+> architecture. Browser code, API routes, and migrations must be treated as the source of truth.
+> It does not verify the active Supabase schema or Vercel environment. The `match_impact`,
+> clutch, season, and dismissal features are heuristics or LLM outputs unless explicitly backed
+> by a validated cricket record.
+
 ---
 
 ## 1. Architecture Overview

@@ -1,11 +1,3 @@
-// Fallback map if Groq didn't provide a numerical match_impact
-const TAG_FALLBACK_SCORES = {
-  'Aggressor': 8,
-  'Anchor': 7.5,
-  'Improving': 6,
-  'Liability': 4
-};
-
 /**
  * Calculates season-long consistency scores for all players across all provided matches.
  * 
@@ -24,6 +16,11 @@ export const calculateSeasonForm = (matches) => {
     if (!match.analysis || !match.analysis.players) return;
 
     match.analysis.players.forEach(player => {
+      const parsedImpact = parseFloat(player.match_impact);
+      if (player.match_impact == null || isNaN(parsedImpact)) {
+        return;
+      }
+
       if (!playerStats[player.name]) {
         playerStats[player.name] = {
           name: player.name,
@@ -33,23 +30,16 @@ export const calculateSeasonForm = (matches) => {
         };
       }
 
-      let impactScore = 0;
-      if (player.match_impact && !isNaN(parseFloat(player.match_impact))) {
-        impactScore = parseFloat(player.match_impact);
-      } else {
-        impactScore = TAG_FALLBACK_SCORES[player.tag] || 5;
-      }
-
       playerStats[player.name].appearances += 1;
       playerStats[player.name].scores.push({
-        score: impactScore,
+        score: parsedImpact,
         matchIndex: matchIndex
       });
     });
   });
 
   // Calculate final metrics for each player
-  const formResults = Object.values(playerStats).map(player => {
+  const formResults = Object.values(playerStats).filter(player => player.scores.length > 0).map(player => {
     const totalScore = player.scores.reduce((sum, s) => sum + s.score, 0);
     const overallAvg = totalScore / player.scores.length;
 

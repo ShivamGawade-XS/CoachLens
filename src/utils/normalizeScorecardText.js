@@ -32,11 +32,16 @@ function collapseWhitespace(text) {
 function normalizeUnicode(text) {
   return text
     .replace(/[\u2013\u2014\u2015]/g, '-')  // en-dash, em-dash → hyphen
-    .replace(/[\u2018\u2019]/g, "'")         // smart single quotes
-    .replace(/[\u201C\u201D]/g, '"')         // smart double quotes
+    .replaceAll('\u2018', "'")               // left smart single quote
+    .replaceAll('\u2019', "'")               // right smart single quote
+    .replaceAll('\u201C', '"')               // left smart double quote
+    .replaceAll('\u201D', '"')               // right smart double quote
     .replace(/\u00B0/g, ' ')                 // degree symbol
     .replace(/\u2022/g, '-')                 // bullet → dash
-    .replace(/[\u200B\u200C\u200D\uFEFF]/g, '') // zero-width chars
+    .replaceAll('\u200B', '')               // zero-width space
+    .replaceAll('\u200C', '')               // zero-width non-joiner
+    .replaceAll('\u200D', '')               // zero-width joiner
+    .replaceAll('\uFEFF', '')               // byte-order mark
     .replace(/\r\n/g, '\n')                  // CRLF → LF
     .replace(/\r/g, '\n');
 }

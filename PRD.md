@@ -5,6 +5,12 @@
 **Team:** Crimson Syndicate (Shivam Mahesh Gawade [Leader], Ashwith Ashok Shetty, Rahul Ravi Rathod)  
 **Last Updated:** May 2026
 
+> **Implementation status:** This PRD describes product intent. Feature checkmarks below mean
+> a browser/API prototype exists, not that the feature has been validated against professional
+> cricket evidence or is production-secure. The canonical cricket data model, video intelligence,
+> verified fact layer, and public API are not implemented. Demo figures and market estimates in
+> this document are hypotheses, not measured business facts.
+
 ---
 
 ## 1. Product Overview
@@ -216,6 +222,9 @@ MONDAY → Open Squad Rotation Planner → Input 5 matches + 15 players
 
 ## 6. Success Metrics
 
+The targets below are proposed hypotheses for coach discovery and retention. They are not current
+performance claims and require instrumentation, explicit consent, and a baseline before adoption.
+
 | Metric | Target (Month 1) |
 |---|---|
 | Analyses completed | 500+ |
@@ -246,6 +255,8 @@ MONDAY → Open Squad Rotation Planner → Input 5 matches + 15 players
 - Priority API access
 
 ### 7.2 Market Sizing
+
+The following market estimates are planning hypotheses, not audited market research.
 
 | Parameter | Figure |
 |---|---|

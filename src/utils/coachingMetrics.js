@@ -19,8 +19,8 @@ export const calculateIntentScore = (player) => {
   const tagScores = { 'Aggressor': 3, 'Anchor': 1, 'Improving': 1.5, 'Liability': -1 };
   score += tagScores[player.tag] || 0;
 
-  // Factor 2: Match impact directly adds
-  if (player.match_impact) {
+  // Factor 2: Match impact only adds when it is an explicit numeric field.
+  if (player.match_impact !== null && player.match_impact !== undefined) {
     const impact = parseFloat(player.match_impact);
     if (!isNaN(impact)) {
       score += (impact - 5) * 0.3; // Deviation from average
@@ -69,14 +69,13 @@ export const calculateClutchFactors = (matches) => {
     const isWin = match.result === 'Won';
 
     match.analysis.players.forEach(player => {
-      if (!playerWinLoss[player.name]) {
-        playerWinLoss[player.name] = { winScores: [], lossScores: [] };
+      const impact = parseFloat(player.match_impact);
+      if (player.match_impact == null || isNaN(impact)) {
+        return;
       }
 
-      let impact = parseFloat(player.match_impact);
-      if (isNaN(impact)) {
-        const fallback = { 'Aggressor': 8, 'Anchor': 7, 'Improving': 6, 'Liability': 4 };
-        impact = fallback[player.tag] || 5;
+      if (!playerWinLoss[player.name]) {
+        playerWinLoss[player.name] = { winScores: [], lossScores: [] };
       }
 
       if (isWin) playerWinLoss[player.name].winScores.push(impact);

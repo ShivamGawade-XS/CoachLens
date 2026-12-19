@@ -4,6 +4,11 @@
 **Version:** 1.0  
 **Team:** Crimson Syndicate (Shivam Mahesh Gawade [Leader], Ashwith Ashok Shetty, Rahul Ravi Rathod)  
 
+> **Evidence-first design rule:** A player card or coaching recommendation must distinguish
+> measured facts, interpretations, model predictions, and recommendations. Demo data must be
+> visibly labeled. If a statistic is unavailable, the interface must show "Unknown"/"Insufficient
+> data", not a heuristic fallback disguised as a score.
+
 ---
 
 ## 1. Design Philosophy

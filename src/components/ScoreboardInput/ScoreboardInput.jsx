@@ -153,7 +153,7 @@ export default function ScoreboardInput({ onAnalyze, onBack }) {
   };
 
   const handleLoadSample = () => {
-    setScorecardText(CRICHQ_SAMPLE);
+    setScorecardText(SAMPLE_SCORECARD);
     setError(null);
   };
 

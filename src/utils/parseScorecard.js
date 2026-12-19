@@ -1,4 +1,3 @@
-import { looksLikeUrl } from './normalizeScorecardText';
 
 /**
  * Validates a raw scorecard string before submission to the AI analysis pipeline.
@@ -10,6 +9,16 @@ import { looksLikeUrl } from './normalizeScorecardText';
  */
 export const parseScorecard = (rawText) => {
   const text = (rawText || '').trim();
+
+  // Detect URL input before the minimum text-length check, so coaches can
+  // switch directly to the URL import workflow.
+  if (looksLikeUrl(text)) {
+    return {
+      isValid: false,
+      error: 'That looks like a URL. Switch to the Import URL tab to auto-import from a link.',
+      hint: 'url_tab',
+    };
+  }
 
   if (text.length < 50) {
     return { isValid: false, error: 'Scorecard text is too short. Please paste a full scorecard.', hint: null };
@@ -46,3 +55,4 @@ export const parseScorecard = (rawText) => {
 
   return { isValid: true, error: null, hint: null };
 };
+import { looksLikeUrl } from './normalizeScorecardText.js';

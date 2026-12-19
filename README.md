@@ -4,6 +4,23 @@
 
 CoachLens is an AI-powered **dugout intelligence platform** for amateur cricket coaches. It transforms raw scorecard data into actionable player feedback, team pattern reports, pre-match decision briefs, and real-time in-match tactical advice — the intelligence layer that does not exist at the grassroots level.
 
+## Implementation status
+
+| Area | Current status |
+|---|---|
+| Scorecard paste and OCR | Implemented; formats vary and extracted text requires review |
+| Groq-backed match analysis | Implemented; facts and recommendations require validation |
+| Player/team history | Implemented in local or optionally Supabase-backed storage |
+| Coach tools | Implemented as browser workflows; some metrics are heuristic |
+| Supabase authentication | Present, but persistence and authorization require migration/RLS review |
+| Canonical cricket data model | Not implemented |
+| Video and pose analysis | Not implemented |
+| Public API and plugin ecosystem | Not implemented |
+
+Demo fixtures are illustrative. They must not be presented or analyzed as real player performance. AI outputs may contain factual errors and must not be treated as official cricket statistics.
+
+Read [PRODUCT_VISION.md](PRODUCT_VISION.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/ROADMAP.md](docs/ROADMAP.md) for the product and engineering direction.
+
 Built by Shivam Mahesh Gawade, Ashwith Ashok Shetty, and Rahul Ravi Rathod.
 
 ---
@@ -234,35 +251,17 @@ Set via **Settings → API Configuration** in the app. No `.env` needed in produ
 
 ## Roadmap
 
-### Phase 1 — MVP ✅ (Completed)
-- [x] Smart scorecard input (paste + OCR photo scanner)
-- [x] Player Intelligence Cards with Intent & Pressure metrics
-- [x] Team Pattern Report with Run Rate Chart + Turning Point Marker
-- [x] Coach Decision Brief with Toss Advisor & Mismatch Detection
-- [x] WhatsApp Coach Integration
-- [x] Season Form & Clutch Factor Engine
-- [x] Formal Report Generator
-- [x] Instagram Match Card Generator
-- [x] Coach Tone Selector (Direct / Encouraging / Brutal Honest)
-- [x] Live Match Assistant (ball-by-ball dugout tool)
-- [x] Target Score Advisor
-- [x] Best XI Selector (AI-powered)
-- [x] Player Comparison Card
-- [x] Shot Weakness Mapper & Opponent Brief
-- [x] Squad Rotation Planner (tournament workload)
-- [x] Choke Detector (knockout vs league stats)
+The detailed staged plan is in [docs/ROADMAP.md](docs/ROADMAP.md).
 
-### Phase 2 — Month 1–3
-- [ ] CricHeroes API integration (auto scorecard import)
-- [ ] Mobile-responsive PWA
-- [ ] Supabase persistence (multi-device match history)
-- [ ] Multi-sport support (football, kabaddi)
+Current priority:
 
-### Phase 3 — Month 4–6
-- [ ] Player performance profiles across full season
-- [ ] Opposition analysis (when both teams use CoachLens)
-- [ ] Coach-to-player messaging within app
-- [ ] PDF export of full coach brief history
+1. Foundation, security, and persistence boundaries
+2. Canonical cricket scorecard facts
+3. Evidence-linked AI coaching
+4. Player development history
+5. Protected team and academy workspaces
+6. Research-grade video feasibility
+7. Stable public APIs and community adapters
 
 ---
 
@@ -278,7 +277,7 @@ Set via **Settings → API Configuration** in the app. No `.env` needed in produ
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+The repository previously described itself as MIT licensed, but no license file is present. License adoption or confirmation is pending owner and contributor approval. No license grant should be inferred until that approval is documented.
 
 ---
 

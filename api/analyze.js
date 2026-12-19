@@ -24,6 +24,7 @@ You must return a JSON object matching this exact structure:
       "name": "Player Name",
       "role": "Batsman/Bowler/Allrounder/Wicketkeeper",
       "position": "Key stat (e.g. '45 (30)' or '3/15 (4)') representing their match contribution",
+      "matchImpact": null,
       "tag": "Aggressor" | "Anchor" | "Improving" | "Liability",
       "whatWorked": "specific numbers-backed observation",
       "whatFailed": "specific numbers-backed critique",

@@ -5,7 +5,7 @@ import { STORAGE_KEYS } from '../constants';
 
 const getCurrentUserId = () => {
   try {
-    const session = localStorage.getItem(STORAGE_KEYS.SESSION);
+    const session = sessionStorage.getItem(STORAGE_KEYS.SESSION);
     if (session) {
       const parsed = JSON.parse(session);
       return parsed.id;

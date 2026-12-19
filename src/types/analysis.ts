@@ -4,6 +4,7 @@ export interface PlayerAnalysis {
   name: string;
   role: string;
   position: string;
+  matchImpact: number | null;
   tag: PerformanceTag;
   whatWorked: string;
   whatFailed: string;
@@ -36,7 +37,7 @@ export interface MappedPlayerAnalysis {
   role: string;
   tag: PerformanceTag;
   key_stat: string;
-  match_impact: string;
+  match_impact: string | null;
   what_worked: string;
   what_failed: string;
   next_match_instruction: string;

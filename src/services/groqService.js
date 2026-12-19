@@ -166,7 +166,7 @@ export const groqService = {
           role: p.role,
           tag: p.tag,
           key_stat: p.position,
-          match_impact: "8",
+          match_impact: p.matchImpact ?? null,
           what_worked: p.whatWorked,
           what_failed: p.whatFailed,
           next_match_instruction: p.nextMatch,

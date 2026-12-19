@@ -122,11 +122,7 @@ function parseCricHeroesHtml(html) {
 
   // Find all table rows - CricHeroes scorecard tables have player data in <td> cells
   const tableRowPattern = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
-  const cellPattern = /<td[^>]*>([\s\S]*?)<\/td>/gi;
   let tableMatch;
-
-  let inScorecardSection = false;
-  let currentSection = '';
 
   // Find section headers (batting/bowling innings)
   const sectionPattern = /<(?:h[1-6]|th|div)[^>]*class="[^"]*(?:innings|batting|bowling|team)[^"]*"[^>]*>([\s\S]*?)<\/(?:h[1-6]|th|div)>/gi;
@@ -231,7 +227,8 @@ export default async function handler(req) {
   const platform = detectPlatform(trimmedUrl);
   const guide = PLATFORM_GUIDES[platform] || PLATFORM_GUIDES.generic;
 
-  // Attempt server-side fetch with full browser-spoofed headers
+  // Attempt server-side fetch without following redirects. A redirect could
+  // bypass the allowlisted hostname and target an internal or arbitrary host.
   let html = null;
   let fetchError = null;
 
@@ -241,6 +238,7 @@ export default async function handler(req) {
 
     const response = await fetch(trimmedUrl, {
       signal: controller.signal,
+      redirect: 'error',
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8',
