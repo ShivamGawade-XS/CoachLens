@@ -21,7 +21,7 @@ Demo fixtures are illustrative. They must not be presented or analyzed as real p
 
 Read [PRODUCT_VISION.md](PRODUCT_VISION.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [docs/ROADMAP.md](docs/ROADMAP.md) for the product and engineering direction.
 
-Built by Shivam Mahesh Gawade, Ashwith Ashok Shetty, and Rahul Ravi Rathod.
+CoachLens is a collaborative project led by Shivam Mahesh Gawade, built alongside Ashwith Ashok Shetty, with Rahul Ravi Rathod as part of the project team. It is not a solo project; the open-source roadmap is intended to welcome contributors beyond the founding team.
 
 ---
 
@@ -269,9 +269,17 @@ Current priority:
 
 | Member | Role |
 |---|---|
-| **Shivam Mahesh Gawade** | AI Integration + Prompt Engineering |
-| **Ashwith Ashok Shetty** | Frontend — UI, Player Cards, Report Layout |
-| **Rahul Ravi Rathod** | Research, Documentation, User Validation |
+| **Shivam Mahesh Gawade** | Project lead and intended lead maintainer; coordinates product direction, architecture, engineering, AI/analytics, security, documentation, and releases across the project |
+| **Ashwith Ashok Shetty** | Project collaborator who built CoachLens alongside Shivam, including frontend and product UI work |
+| **Rahul Ravi Rathod** | Member of the original project team, contributing research and documentation |
+
+These are shared project efforts, not a claim that one person built CoachLens alone. Contributions from the founding team and the wider open-source community are welcome.
+
+## Contribute to the transformation
+
+CoachLens is being transformed in the open. Start with the [contribution guide](CONTRIBUTING.md), browse [open issues](https://github.com/ShivamGawade-XS/CoachLens/issues), or propose a focused task using the feature-request template. The backlog includes beginner, intermediate, advanced, and research tasks across cricket data, analytics, accessibility, AI evaluation, security, player development, video feasibility, localization, and APIs. It distinguishes proposed work from implemented features; larger changes should be discussed in an issue before implementation.
+
+The issue tracker is the working backlog—not a list of claimed completed features. Each issue should explain the user problem, scope, acceptance criteria, data/privacy considerations, and tests. Maintainers will label suitable independent work for newcomers and review contributions against those criteria.
 
 ---
 

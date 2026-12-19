@@ -2,7 +2,7 @@
 # CoachLens — AI Dugout Intelligence for Amateur Cricket
 
 **Version:** 2.0  
-**Team:** Crimson Syndicate (Shivam Mahesh Gawade [Leader], Ashwith Ashok Shetty, Rahul Ravi Rathod)  
+**Project team:** Shivam Mahesh Gawade (project lead and intended lead maintainer), Ashwith Ashok Shetty (project collaborator who built CoachLens alongside Shivam), and Rahul Ravi Rathod (member of the original project team).
 **Last Updated:** May 2026
 
 > **Implementation status:** This PRD describes product intent. Feature checkmarks below mean

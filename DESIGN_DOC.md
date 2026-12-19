@@ -2,7 +2,7 @@
 # CoachLens — UI/UX Design System & Component Specifications
 
 **Version:** 1.0  
-**Team:** Crimson Syndicate (Shivam Mahesh Gawade [Leader], Ashwith Ashok Shetty, Rahul Ravi Rathod)  
+**Project team:** Shivam Mahesh Gawade (project lead and intended lead maintainer), Ashwith Ashok Shetty (project collaborator who built CoachLens alongside Shivam), and Rahul Ravi Rathod (member of the original project team).
 
 > **Evidence-first design rule:** A player card or coaching recommendation must distinguish
 > measured facts, interpretations, model predictions, and recommendations. Demo data must be
