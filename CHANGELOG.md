@@ -8,6 +8,7 @@ This project follows a deliberate, reviewable release process. Breaking changes 
 
 - Added GitHub Actions checks for tests, lint, build, and production dependency audits.
 - Updated the public README and interface copy to distinguish implemented prototypes from validated capabilities.
+- Upgraded Vite and remediated reported direct and transitive dependency vulnerabilities; the complete dependency audit is clean.
 - Removed the browser-prefixed Groq secret fallback, require production rate limiting, and validate AI proxy request size, message shape, models, and generation limits.
 - Updated jsPDF and React Router to versions with fixes for reported production dependency advisories.
 - Added API proxy validation tests.
